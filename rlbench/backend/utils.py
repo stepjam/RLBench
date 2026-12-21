@@ -225,8 +225,8 @@ def rgb_handles_to_mask(rgb_coded_handles):
   # range [0, 255] and uint8. However, if rgb_coded_handles is read directly from 
   # a sensor, it will be on the range [0, 1].
   if rgb_coded_handles.dtype != np.uint8:
-    rgb_coded_handles *= 255  # takes rgb range to 0 -> 255
-  rgb_coded_handles.astype(int)
+    rgb_coded_handles = np.rint(rgb_coded_handles * 255)
+  rgb_coded_handles = rgb_coded_handles.astype(np.int32)
   return (rgb_coded_handles[:, :, 0] +
           rgb_coded_handles[:, :, 1] * 256 +
           rgb_coded_handles[:, :, 2] * 256 * 256)
